@@ -49,11 +49,10 @@ function drawMenuSetup() {
     alejandro = createButton("Alejandro Game");
     alejandro.position((windowWidth/10)*4,(windowHeight/10)*3.25);
     buttonDefaultStyle(alejandro);
-      alejandro.mousePressed(function() {
-        currentScreen = "yourScreen";
-        console.log("alejandro");
-        hideMenu();
-      });
+      alejandro.mousePressed(function () {
+  currentScreen = "alejandro";
+  hideMenu();
+});
 
 
     
