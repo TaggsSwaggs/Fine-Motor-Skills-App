@@ -23,8 +23,7 @@ function drawMenuSetup() {
     taggart.position((windowWidth/10),(windowHeight/10));
     buttonDefaultStyle(taggart);
       taggart.mousePressed(function() {
-        currentScreen = "yourScreen";
-        console.log("taggart");
+        currentScreen = "findTheObject";
         hideMenu();
       });
 
@@ -41,7 +40,7 @@ function drawMenuSetup() {
     jeevan.position((windowWidth/10),(windowHeight/10)*3.25);
     buttonDefaultStyle(jeevan);
       jeevan.mousePressed(function() {
-        currentScreen = "yourScreen";
+        currentScreen = "jeevan";
         console.log("jeevan");
         hideMenu();
       });
@@ -50,8 +49,8 @@ function drawMenuSetup() {
     alejandro.position((windowWidth/10)*4,(windowHeight/10)*3.25);
     buttonDefaultStyle(alejandro);
       alejandro.mousePressed(function () {
-  currentScreen = "alejandro";
-  hideMenu();
+        currentScreen = "alejandro";
+        hideMenu();
 });
 
 

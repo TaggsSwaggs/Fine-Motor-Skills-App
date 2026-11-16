@@ -4,7 +4,7 @@ let doOnceCredits = false;
 
 function drawCreditsSetup() {
   if (!doOnceCredits) {
-
+    console.log("random()");
     
     creditsToHome = createButton("Back to home");
     creditsToHome.position(365,18);
@@ -14,10 +14,7 @@ function drawCreditsSetup() {
       hideCredits();
     });
 
-
     
-
-
     doOnceCredits = true;
   }
 }
@@ -43,6 +40,7 @@ drawCreditsSetup();
 
   creditsToHome.show();
 }
+
 function hideCredits() {
   creditsToHome.hide();
 }

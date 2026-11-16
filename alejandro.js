@@ -60,6 +60,7 @@ function drawWords() {
 }
 // the randomizer
 function mousePressed() {
+  console.log(currentScreen);
   if (currentScreen == "alejandro" && mouseY > 90 && mouseY < 120) {
     if (mouseX > 90 && mouseX < 190) { level = 0; words = makeTest(STAGES[0]); }
     if (mouseX > 200 && mouseX < 300) { level = 1; words = makeTest(STAGES[1]); }
