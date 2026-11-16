@@ -31,9 +31,9 @@ function drawMenuSetup() {
     bella.position((windowWidth/10)*4,(windowHeight/10));
     buttonDefaultStyle(bella);
       bella.mousePressed(function() {
-        currentScreen = "yourScreen";
-        console.log("bella");
-        hideMenu();
+  initMatchingGame();
+  switchScreen("game");
+  hideMenu();
       });
     
     jeevan = createButton("Jeevan Game");
