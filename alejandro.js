@@ -8,6 +8,11 @@ function drawYourScreen() {
 
 // Typing game screen/github start
 function drawAlejandro() {
+
+    if (level < 0) {
+    level = 0;
+    words = makeTest(STAGES[0]);
+  }
   background("#FFC627");
   drawGameHeader("Typing Game");
   push();
@@ -21,6 +26,7 @@ function drawAlejandro() {
   drawButton(0, 90);
   drawButton(1, 200);
   drawButton(2, 310);
+  drawBackButton();
   drawWords();
   drawTyping();
   drawWords();
@@ -39,6 +45,18 @@ function drawButton(num, x) {
   textAlign(CENTER);
   textSize(18);
   text("Level " + (num + 1), x + 50, 111);
+}
+
+// Back button in the top right of the header
+function drawBackButton() {
+  stroke("#8C1D40");
+  fill("#FFC627");
+  rect(400, 10, 80, 30, 8);
+  noStroke();
+  fill("black");
+  textAlign(CENTER);
+  textSize(18);
+  text("Back", 440, 31);
 }
 
 // calling list.js
@@ -60,7 +78,10 @@ function drawWords() {
 }
 // the randomizer
 function mousePressed() {
-  console.log(currentScreen);
+  if (currentScreen == "alejandro" && mouseX > 400 && mouseX < 480 && mouseY > 10 && mouseY < 40) {
+    currentScreen = "menu";
+    return;
+  }
   if (currentScreen == "alejandro" && mouseY > 90 && mouseY < 120) {
     if (mouseX > 90 && mouseX < 190) { level = 0; words = makeTest(STAGES[0]); }
     if (mouseX > 200 && mouseX < 300) { level = 1; words = makeTest(STAGES[1]); }
