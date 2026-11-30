@@ -1,18 +1,24 @@
-let level = -1; // -1 = levels 
-let words = []; // word from wordbank
+let level = -1;   // -1 = no level picked yet
+let words = [];   // words from the wordbank
+let typed = "";   // letters typed for the current word
+let marks = [];   // true/false for each finished word
+let targets = []; // words that fit on screen, with positions
+let typingWords;  // word list the targets were built from
 
 function drawYourScreen() {
   background(220);
   drawGameHeader("Your Screen");
 }
 
-// Typing game screen/github start
-function drawAlejandro() {
+// Pick a level and load a new set of words
+function startLevel(num) {
+  level = num;
+  words = makeTest(STAGES[num]);
+}
 
-    if (level < 0) {
-    level = 0;
-    words = makeTest(STAGES[0]);
-  }
+// Typing game screen
+function drawAlejandro() {
+  if (level < 0) startLevel(0);
   background("#FFC627");
   drawGameHeader("Typing Game");
   push();
@@ -23,72 +29,25 @@ function drawAlejandro() {
   stroke("#FFC627");
   strokeWeight(3);
   rect(28, 78, 444, 294, 9);  // gold outline
-  drawButton(0, 90);
-  drawButton(1, 200);
-  drawButton(2, 310);
-  drawBackButton();
-  drawWords();
+  for (let i = 0; i < 3; i++) drawButton(90 + i * 110, 90, 100, `Level ${i + 1}`, level == i);
+  drawButton(400, 10, 80, "Back", false);
   drawTyping();
-  drawWords();
   pop();
 }
 
-// Draws one button (num = level number, x = left edge)
-function drawButton(num, x) {
+// Rounded button; the active one is maroon with white text
+function drawButton(x, y, w, label, active) {
   stroke("#8C1D40");
-  if (level == num) fill("#8C1D40");
-  else fill("#FFC627");
-  rect(x, 90, 100, 30, 8);
+  fill(active ? "#8C1D40" : "#FFC627");
+  rect(x, y, w, 30, 8);
   noStroke();
-  if (level == num) fill("white");
-  else fill("black");
+  fill(active ? "white" : "black");
   textAlign(CENTER);
   textSize(18);
-  text("Level " + (num + 1), x + 50, 111);
+  text(label, x + w / 2, y + 21);
 }
 
-// Back button in the top right of the header
-function drawBackButton() {
-  stroke("#8C1D40");
-  fill("#FFC627");
-  rect(400, 10, 80, 30, 8);
-  noStroke();
-  fill("black");
-  textAlign(CENTER);
-  textSize(18);
-  text("Back", 440, 31);
-}
-
-// calling list.js
-function drawWords() {
-  fill("black");
-  textAlign(LEFT);
-  textSize(17);
-  let x = 50;
-  let y = 170;
-  for (let w of words) {
-    if (x + textWidth(w) > 450) {
-      x = 50;
-      y += 40;
-    }
-    if (y > 350) break; // box is full
-    text(w, x, y);
-    x += textWidth(w) + 11;
-  }
-}
-// the randomizer
-function mousePressed() {
-  if (currentScreen == "alejandro" && mouseX > 400 && mouseX < 480 && mouseY > 10 && mouseY < 40) {
-    currentScreen = "menu";
-    return;
-  }
-  if (currentScreen == "alejandro" && mouseY > 90 && mouseY < 120) {
-    if (mouseX > 90 && mouseX < 190) { level = 0; words = makeTest(STAGES[0]); }
-    if (mouseX > 200 && mouseX < 300) { level = 1; words = makeTest(STAGES[1]); }
-    if (mouseX > 310 && mouseX < 410) { level = 2; words = makeTest(STAGES[2]); }
-  }
-}
-// github startu
+// Shared header with the ASU logo and a title
 function drawGameHeader(title) {
   push();
   fill("white");
@@ -100,10 +59,19 @@ function drawGameHeader(title) {
   text(title, 100, 38);
   pop();
 }
-let typed = "";
-let marks = [];
-let targets = [];
-let typingWords;
+
+// Back button and level buttons
+function mousePressed() {
+  if (currentScreen != "alejandro") return;
+  if (mouseX > 400 && mouseX < 480 && mouseY > 10 && mouseY < 40) {
+    currentScreen = "menu";
+    return;
+  }
+  for (let i = 0; i < 3; i++) {
+    const x = 90 + i * 110;
+    if (mouseY > 90 && mouseY < 120 && mouseX > x && mouseX < x + 100) startLevel(i);
+  }
+}
 
 // Reset progress and find the words that fit onscreen
 function resetTyping() {
@@ -111,54 +79,54 @@ function resetTyping() {
   typed = "";
   marks = [];
   targets = [];
-
   push();
   textSize(17);
   let x = 50, y = 170;
-
-  for (let word of words) {
+  for (const word of words) {
     if (x + textWidth(word) > 450) {
       x = 50;
       y += 40;
     }
-    if (y > 350) break;
+    if (y > 350) break; // box is full
     targets.push({ word, x, y });
     x += textWidth(word) + 11;
   }
   pop();
 }
 
-// Draw typing feedback over the existing words
+// Draw the words with color feedback
 function drawTyping() {
   if (typingWords !== words) resetTyping();
-
   push();
   noStroke();
   textAlign(LEFT);
   textSize(17);
-  for (let i = 0; i < targets.length; i++) {
-    let { word, x, y } = targets[i];
+  targets.forEach(({ word, x, y }, i) => {
     if (i < marks.length) {
-      fill(marks[i] ? "green" : "red");
+      fill(marks[i] ? "green" : "#D00000"); // finished word
       text(word, x, y);
     } else {
       for (let j = 0; j < word.length; j++) {
-        fill(i === marks.length && j < typed.length
-          ? (typed[j] === word[j] ? "green" : "red") : "#777");
-        text(word[j], x + textWidth(word.slice(0, j)), y);
+        const cx = x + textWidth(word.slice(0, j)); // x position of this letter
+        const isTyped = i === marks.length && j < typed.length;
+        if (isTyped && typed[j] !== word[j]) {
+          fill("#FFC9C9"); // light red box behind a wrong letter
+          rect(cx - 1, y - 16, textWidth(word[j]) + 2, 21, 3);
+          fill("#D00000");
+        } else fill(isTyped ? "green" : "#777");
+        text(word[j], cx, y);
       }
     }
-    if (i === marks.length) {
+    if (i === marks.length) { // underline the current word
       stroke("black");
       strokeWeight(1);
       line(x, y + 5, x + textWidth(word), y + 5);
       noStroke();
     }
-  }
+  });
   fill("black");
   if (targets.length && marks.length === targets.length) {
-    text("Correct: " + marks.filter(Boolean).length
-      + " / " + targets.length, 50, 145);
+    text(`Correct: ${marks.filter(Boolean).length} / ${targets.length}`, 50, 145);
   } else {
     text(typed, 50, 130, 400, 28);
   }
@@ -173,17 +141,14 @@ function keyPressed(event) {
   if (event.ctrlKey || event.metaKey || event.altKey) return;
   if (typingWords !== words) resetTyping();
   if (event.key === "Enter") {
-    words = makeTest(STAGES[level]);
+    startLevel(level);
     resetTyping();
   } else if (marks.length < targets.length) {
-    if (event.key === "Backspace") {
-      typed = typed.slice(0, -1);
-    } else if (event.key === " ") {
+    if (event.key === "Backspace") typed = typed.slice(0, -1);
+    else if (event.key === " ") {
       marks.push(typed === targets[marks.length].word);
       typed = "";
-    } else if (event.key.length === 1) {
-      typed += event.key;
-    }
+    } else if (event.key.length === 1) typed += event.key;
   }
   if (["Enter", "Backspace", " "].includes(event.key)) return false;
 }
