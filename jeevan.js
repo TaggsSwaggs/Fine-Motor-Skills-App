@@ -257,6 +257,7 @@ function drawStroke() {
         finished = true;
         isDrawing = false;
         score = round(goodPoints / totalPoints * 100);
+        rewardSound.play();
       }
     }
   }

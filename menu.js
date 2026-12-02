@@ -20,7 +20,7 @@ function drawMenuSetup() {
       });
 
     taggart = createButton("Taggart Game");
-    taggart.position((windowWidth/10),(windowHeight/10));
+    taggart.position((displayWidth/20),(windowHeight/10));
     buttonDefaultStyle(taggart);
       taggart.mousePressed(function() {
         currentScreen = "findTheObject";
@@ -28,7 +28,7 @@ function drawMenuSetup() {
       });
 
     bella = createButton("Bella Game");
-    bella.position((windowWidth/10)*4,(windowHeight/10));
+    bella.position((displayWidth/20)*4,(windowHeight/10));
     buttonDefaultStyle(bella);
       bella.mousePressed(function() {
   initMatchingGame();
@@ -37,16 +37,15 @@ function drawMenuSetup() {
       });
     
     jeevan = createButton("Jeevan Game");
-    jeevan.position((windowWidth/10),(windowHeight/10)*3.25);
+    jeevan.position((displayWidth/20),(windowHeight/10)*3.25+1);
     buttonDefaultStyle(jeevan);
       jeevan.mousePressed(function() {
         currentScreen = "jeevan";
-        console.log("jeevan");
         hideMenu();
       });
     
     alejandro = createButton("Alejandro Game");
-    alejandro.position((windowWidth/10)*4,(windowHeight/10)*3.25);
+    alejandro.position((displayWidth/20)*4,(windowHeight/10)*3.25+1);
     buttonDefaultStyle(alejandro);
       alejandro.mousePressed(function () {
         currentScreen = "alejandro";
@@ -64,7 +63,7 @@ function drawMenuSetup() {
 function drawMenu() {
 drawMenuSetup();
 
-  background(220);
+  background(225);
   screenName = "Game Menu";
   // Creates the white header at the top of every screen
   fill("white");
@@ -80,6 +79,11 @@ drawMenuSetup();
   textStyle(BOLD);
   text(screenName, 100, 38);
 
+  image(findobjectImage, taggart.x-5, taggart.y + 49, 150, 100);
+  image(matchgameImage, bella.x-5, bella.y + 49, 150, 100);
+  image(typeImage, alejandro.x-17.5, alejandro.y + 51.5, 175, 125);
+  image(tracegameImage, jeevan.x-17.5, jeevan.y + 51.5, 175, 125);
+  
   showMenu();
 }
 

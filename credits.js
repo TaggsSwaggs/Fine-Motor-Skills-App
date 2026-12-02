@@ -4,7 +4,7 @@ let doOnceCredits = false;
 
 function drawCreditsSetup() {
   if (!doOnceCredits) {
-    console.log("random()");
+
     
     creditsToHome = createButton("Back to home");
     creditsToHome.position(365,18);
@@ -38,6 +38,10 @@ drawCreditsSetup();
   textStyle(BOLD);
   text(screenName, 100, 38);
 
+  textAlign(CENTER);
+  textSize(18);
+  text("Home/Menu/Credits screen - Taggart Lorenzana\n\nTyping Game - Alejandro Quinonez\n\nTrace the Circle Game - Jeevan Mahadeevan\n\nMatching Game - Bella Genco\n\nFind the Object Game - Taggart Lorenzana\n\nInstructor - Professor Ryan Meuth", 250,100);
+  
   creditsToHome.show();
 }
 

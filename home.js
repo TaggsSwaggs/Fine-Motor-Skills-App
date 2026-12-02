@@ -3,11 +3,22 @@ let screenName = "Fine Motor Skills Games";
 
 let gameMenuButton;
 let creditsButton;
+
 let ASULogo;
 let centerLogo;
 let redX;
 let blackX;
 let greenCheck;
+let findobjectImage;
+let matchgameImage;
+let typeImage;
+let tracegameImage;
+
+let goodsound;
+let badsound;
+
+let rewardSound;
+let punishSound;
 
 async function setup() {
   createCanvas(500, 400);
@@ -17,7 +28,18 @@ async function setup() {
   ASULogo = await loadImage("ASU-Emblem.png");
   redX = await loadImage("redX.png");
   blackX = await loadImage("blackX.png");
-  greenCheck = await loadImage("greenCheck.webp");
+  greenCheck = await loadImage("greenCheck (2).png");
+  findobjectImage = await loadImage("findobject.png");
+  matchgameImage = await loadImage("matchgame.png");
+  typeImage = await loadImage("type.png");
+  tracegameImage = await loadImage("tracegame.png")
+
+  
+  goodsound = await loadSound("Goodsound.mp3");
+  badsound = await loadSound("Badsound.mp3");
+
+  rewardSound = await loadSound("reward.wav");
+  punishSound = await loadSound("punish.wav");
   
   
   gameMenuButton = createButton("Game Menu");
@@ -147,20 +169,53 @@ function mousePressed() {
     if ((shapes[i].targetShape == true && shapes[i].randomShape == 2) && (abs(mouseX - shapes[i].x) < 30) && (abs(mouseY - shapes[i].y) < 30)) {
       shapes[i].found = true;
       flag = true;
+      goodsound.play();
     }
       if ((shapes[i].targetShape == true && shapes[i].randomShape == 1) && (abs(mouseX - shapes[i].x - 20) < 30) && (abs(mouseY - shapes[i].y - 20) < 30)) {
       shapes[i].found = true;
       flag = true;
+      goodsound.play();
     }
   }
     if ((flag == false) && (lives > 0)) {
+      badsound.play();
       lives--;
     }
   }
 
-if (currentScreen == "alejandro" && mouseY > 90 && mouseY < 120) {
-    if (mouseX > 90 && mouseX < 190) { level = 0; words = makeTest(STAGES[0]); }
-    if (mouseX > 200 && mouseX < 300) { level = 1; words = makeTest(STAGES[1]); }
-    if (mouseX > 310 && mouseX < 410) { level = 2; words = makeTest(STAGES[2]); }
+  if (currentScreen != "alejandro") return;
+  if (mouseX > 400 && mouseX < 480 && mouseY > 10 && mouseY < 40) {
+    currentScreen = "menu";
+    return;
   }
+  for (let i = 0; i < 3; i++) {
+    const x = 90 + i * 110;
+    if (mouseY > 90 && mouseY < 120 && mouseX > x && mouseX < x + 100) startLevel(i);
+  }
+}
+
+function keyPressed(event) {
+  if (currentScreen !== "alejandro" || level < 0) return;
+  if (event.ctrlKey || event.metaKey || event.altKey) return;
+  if (typingWords !== words) resetTyping();
+  if (event.key === "Enter") {
+    startLevel(level);
+    resetTyping();
+  } else if (marks.length < targets.length) {
+    if (event.key === "Backspace") typed = typed.slice(0, -1);
+    else if (event.key === " ") {
+let isCorrect = typed === targets[marks.length].word;
+
+  marks.push(isCorrect);
+
+  if (isCorrect) {
+    rewardSound.play();
+  } else {
+    punishSound.play();
+  }
+
+  typed = "";
+    } else if (event.key.length === 1) typed += event.key;
+  }
+  if (["Enter", "Backspace", " "].includes(event.key)) return false;
 }

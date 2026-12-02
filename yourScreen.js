@@ -626,6 +626,7 @@ function matchingCardClicked() {
             selectedCards[1].isMatched = true;
 
             matchesFound++;
+            rewardSound.play();
 
             selectedCards = [];
 
@@ -653,6 +654,8 @@ function matchingCardClicked() {
               secondCard.isFlipped = false;
 
               selectedCards = [];
+
+              punishSound.play();
 
               canClick = true;
 
